@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adi Sened</title>
+    <meta name="description" content="" />
+    <meta name="theme-color" content="#f4f0e6" />
+
+    <meta property="og:title" content="Adi Sened" />
+    <meta property="og:description" content="" />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/intro.css" />
+  </head>
+
+  <body data-page="home">
+    <a class="skip-link" href="#main" data-i18n="nav.skipToContent">Skip to content</a>
+
+    <!-- ================================================================
+         INTRO — the opening motion piece. Click / tap anywhere to skip.
+         ================================================================ -->
+    <div class="intro" id="intro" data-scene="adi-sened" data-input="pointer">
+      <div class="intro__deco" aria-hidden="true">
+        <span style="top: 8%; left: 6%; width: 26px; height: 26px; --dx: 14px; --dy: -18px; --dr: 12deg"></span>
+        <span style="top: 22%; left: 88%; width: 40px; height: 40px; --dx: -18px; --dy: 12px; --dr: -10deg"></span>
+        <span style="top: 68%; left: 10%; width: 32px; height: 32px; --dx: 16px; --dy: 14px; --dr: 8deg"></span>
+        <span style="top: 82%; left: 82%; width: 22px; height: 22px; --dx: -12px; --dy: -14px; --dr: -14deg"></span>
+        <span style="top: 44%; left: 3%; width: 18px; height: 18px; --dx: 10px; --dy: 10px; --dr: 16deg"></span>
+        <span style="top: 38%; left: 95%; width: 16px; height: 16px; --dx: -10px; --dy: -8px; --dr: -6deg"></span>
+      </div>
+
+      <svg
+        class="intro__art"
+        id="intro-art"
+        viewBox="0 0 800 500"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <!-- Scene 2: a line draws a building -->
+        <g class="scene-art" data-art="draws">
+          <rect
+            class="draw-line draw-line--1"
+            x="140"
+            y="45"
+            width="520"
+            height="290"
+            stroke="#17150f"
+            style="--len: 1620; stroke-dasharray: 1620"
+          />
+          <rect
+            class="draw-line draw-line--2"
+            x="250"
+            y="120"
+            width="130"
+            height="120"
+            stroke="#ff3d1f"
+            style="--len: 500; stroke-dasharray: 500"
+          />
+          <line
+            class="draw-line draw-line--3"
+            x1="160"
+            y1="392"
+            x2="640"
+            y2="392"
+            stroke="#17150f"
+            style="--len: 480; stroke-dasharray: 480"
+          />
+          <rect
+            class="cut-mark"
+            x="520"
+            y="150"
+            width="110"
+            height="100"
+            fill="none"
+            stroke="#17150f"
+            stroke-width="4"
+            stroke-dasharray="14 11"
+          />
+          <rect class="pen" x="128" y="33" width="24" height="24" fill="#2447ff" />
+        </g>
+
+        <!-- Scene 1: the Kufson introduces himself -->
+        <g class="scene-art" data-art="adi-sened">
+          <g class="kufson__group">
+            <rect class="kufson__part kufson__head" x="335" y="45" width="130" height="110" fill="#17150f" />
+            <rect class="kufson__part kufson__body" x="352" y="168" width="96" height="96" fill="#17150f" />
+            <rect class="kufson__part kufson__eye kufson__eye--l" x="366" y="88" width="26" height="26" fill="#f4f0e6" />
+            <rect class="kufson__part kufson__eye kufson__eye--r" x="418" y="88" width="26" height="26" fill="#f4f0e6" />
+            <rect class="kufson__part kufson__mouth" x="381" y="128" width="38" height="11" fill="#ff3d1f" />
+            <rect class="kufson__part kufson__limb kufson__limb--l" x="310" y="176" width="24" height="74" fill="#17150f" />
+            <rect class="kufson__part kufson__limb kufson__limb--r" x="466" y="176" width="24" height="74" fill="#17150f" />
+            <rect class="kufson__part kufson__leg kufson__leg--l" x="368" y="272" width="26" height="52" fill="#17150f" />
+            <rect class="kufson__part kufson__leg kufson__leg--r" x="406" y="272" width="26" height="52" fill="#17150f" />
+          </g>
+          <rect class="kufson__deco" x="140" y="86" width="34" height="34" fill="#ffc400" style="animation-delay: 1.5s" />
+          <rect class="kufson__deco" x="612" y="104" width="26" height="26" fill="#2447ff" style="animation-delay: 1.7s" />
+          <rect class="kufson__deco" x="168" y="284" width="24" height="24" fill="#ff3d1f" style="animation-delay: 1.9s" />
+          <rect class="kufson__deco" x="596" y="292" width="30" height="30" fill="#17150f" style="animation-delay: 2.1s" />
+        </g>
+
+        <!-- The 15 morphing squares (built by intro.js): squares → rectangles → face → space -->
+        <g id="intro-cells"></g>
+
+        <!-- Scene 5: the face that arrives on top of the squares -->
+        <g class="scene-art" data-art="emotions">
+          <rect x="291" y="95" width="198" height="198" fill="#17150f" />
+          <rect class="cell__blink" x="336" y="150" width="32" height="32" fill="#f4f0e6" />
+          <rect class="cell__blink" x="412" y="150" width="32" height="32" fill="#f4f0e6" />
+          <rect class="cell__mouth" x="348" y="232" width="84" height="18" fill="#ffc400" />
+          <rect x="307" y="211" width="18" height="18" fill="#ff3d1f" />
+          <rect x="455" y="211" width="18" height="18" fill="#ff3d1f" />
+        </g>
+
+        <!-- Scene 6: space — a building that keeps going -->
+        <g class="scene-art" data-art="space">
+          <line class="space-line" x1="140" y1="430" x2="400" y2="150" style="--i: 0; --len: 382; stroke-dasharray: 382" />
+          <line class="space-line" x1="255" y1="430" x2="400" y2="150" style="--i: 1; --len: 315; stroke-dasharray: 315" />
+          <line class="space-line" x1="400" y1="430" x2="400" y2="150" style="--i: 2; --len: 280; stroke-dasharray: 280" />
+          <line class="space-line" x1="545" y1="430" x2="400" y2="150" style="--i: 3; --len: 315; stroke-dasharray: 315" />
+          <line class="space-line" x1="660" y1="430" x2="400" y2="150" style="--i: 4; --len: 382; stroke-dasharray: 382" />
+          <line class="space-line" x1="170" y1="330" x2="630" y2="330" style="--i: 5; --len: 460; stroke-dasharray: 460" />
+          <line class="space-line" x1="240" y1="266" x2="560" y2="266" style="--i: 6; --len: 320; stroke-dasharray: 320" />
+          <line class="space-line" x1="300" y1="218" x2="500" y2="218" style="--i: 7; --len: 200; stroke-dasharray: 200" />
+          <rect class="space-dust" x="150" y="120" width="22" height="22" style="--i: 0; --dx: -80px; --dy: -60px" />
+          <rect class="space-dust" x="612" y="140" width="18" height="18" style="--i: 1; --dx: 90px; --dy: -45px" />
+          <rect class="space-dust" x="172" y="336" width="14" height="14" style="--i: 2; --dx: -65px; --dy: 55px" />
+          <rect class="space-dust" x="596" y="342" width="20" height="20" style="--i: 3; --dx: 75px; --dy: 65px" />
+          <rect class="space-dust" x="356" y="70" width="16" height="16" style="--i: 4; --dx: -18px; --dy: -100px" />
+          <rect class="space-dust" x="430" y="384" width="18" height="18" style="--i: 5; --dx: 28px; --dy: 85px" />
+        </g>
+      </svg>
+
+      <div class="intro__words" aria-live="polite">
+        <p class="intro__word" data-for="adi-sened" data-i18n="intro.words.name">Adi Sened</p>
+        <p class="intro__word" data-for="draws" data-i18n="intro.words.draws">Draws</p>
+        <p class="intro__word" data-for="squares" data-i18n="intro.words.squares">Squares</p>
+        <p class="intro__word" data-for="rectangles" data-i18n="intro.words.rectangles">Rectangles</p>
+        <p class="intro__word" data-for="emotions" data-i18n="intro.words.emotions">Emotions</p>
+        <p class="intro__word" data-for="space" data-i18n="intro.words.space">Space</p>
+      </div>
+
+      <div class="intro__progress" aria-hidden="true">
+        <span class="intro__tick"></span>
+        <span class="intro__tick"></span>
+        <span class="intro__tick"></span>
+        <span class="intro__tick"></span>
+        <span class="intro__tick"></span>
+        <span class="intro__tick"></span>
+      </div>
+
+      <button class="intro__skip" type="button">
+        <span class="intro__skip-icon" aria-hidden="true">
+          <svg class="glyph glyph--pointer" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 2.5 L5 19.5 L9.4 15.2 L12.2 21.5 L15.4 19.9 L12.7 13.9 L18.5 13.4 Z" />
+          </svg>
+          <svg class="glyph glyph--touch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <path d="M10 12V5.5a2 2 0 1 1 4 0V12" />
+            <path d="M14 12v-1.5a2 2 0 1 1 4 0V16a6.5 6.5 0 0 1-6.5 6.5h-1A5.5 5.5 0 0 1 5 17v-3.5a2 2 0 1 1 4 0V15" />
+          </svg>
+        </span>
+        <span class="intro__skip-label" data-skip-label data-i18n="intro.skipClick">Click anywhere to skip</span>
+      </button>
+
+      <div class="intro__lang">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-switch__btn" type="button" data-lang="he" aria-pressed="false">עב</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         HEADER
+         ================================================================ -->
+    <header class="site-header">
+      <div class="site-header__inner shell">
+        <a class="brand" href="index.html">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="3" width="28" height="20" fill="currentColor" />
+            <rect x="7.5" y="9" width="5" height="5" fill="#f4f0e6" />
+            <rect x="19.5" y="9" width="5" height="5" fill="#f4f0e6" />
+            <rect x="10.5" y="17" width="11" height="2.6" fill="#ff3d1f" />
+            <rect x="8" y="24" width="4.6" height="5" fill="currentColor" />
+            <rect x="19.4" y="24" width="4.6" height="5" fill="currentColor" />
+          </svg>
+          <span>ADI SENED</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+          <a class="nav-link" href="#work" data-i18n="nav.work">Work</a>
+          <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+          <a class="nav-link" href="#now" data-i18n="nav.now">Now</a>
+          <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <div class="lang-switch" role="group" data-i18n-attr="aria-label:footer.lang">
+            <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-switch__btn" type="button" data-lang="he" aria-pressed="false">עב</button>
+          </div>
+
+          <button class="btn btn--store" type="button" data-open-store>
+            <span data-i18n="nav.store">Store</span>
+            <span class="btn__tag">soon</span>
+          </button>
+
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-panel"
+            data-i18n-attr="aria-label:nav.menu"
+          >
+            <span class="menu-toggle__bar"></span>
+            <span class="menu-toggle__bar"></span>
+            <span class="menu-toggle__bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu-panel" id="menu-panel" data-open="false">
+      <a class="menu-panel__link" href="#work" data-i18n="nav.work">Work</a>
+      <a class="menu-panel__link" href="#about" data-i18n="nav.about">About</a>
+      <a class="menu-panel__link" href="#now" data-i18n="nav.now">Now</a>
+      <a class="menu-panel__link" href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <!-- ================================================================
+         MAIN
+         ================================================================ -->
+    <main id="main">
+      <!-- HERO -->
+      <section class="section hero" id="top">
+        <div class="shell">
+          <p class="label hero__kicker" id="hero-kicker">Tel Aviv–Jaffa</p>
+          <p class="label hero__role" id="hero-role"></p>
+          <h1 class="hero__title" id="hero-title"></h1>
+          <p class="lead hero__text" id="hero-text"></p>
+          <div class="hero__actions">
+            <a class="btn btn--solid btn--large" href="#work">
+              <span data-i18n="nav.work">Work</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--large" href="#contact">
+              <span data-i18n="nav.contact">Contact</span>
+            </a>
+          </div>
+          <div class="square-strip" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="section section--paper2" id="work">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label" data-i18n="home.workKicker">Selected work</p>
+            <h2 data-i18n="home.workTitle">Exhibitions, projects and street</h2>
+            <p class="lead" data-i18n="home.workText"></p>
+          </div>
+          <div class="project-grid" id="project-grid"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section" id="about">
+        <div class="shell split split--sidebar">
+          <div class="about__media">
+            <figure class="figure">
+              <div class="figure__frame">
+                <img
+                  src="assets/img/artist-portrait-2012.jpg"
+                  srcset="assets/img/thumbs/artist-portrait-2012.jpg 500w, assets/img/artist-portrait-2012.jpg 1280w"
+                  sizes="(min-width: 52em) 38vw, 92vw"
+                  alt="Adi Sened, 2012"
+                  loading="lazy"
+                  decoding="async"
+                  data-lightbox="assets/img/artist-portrait-2012.jpg"
+                  data-alt="Adi Sened, 2012"
+                  data-caption="Adi Sened, 2012"
+                />
+              </div>
+              <figcaption class="figure__caption">
+                <span>Adi Sened, 2012</span>
+                <a
+                  class="figure__source"
+                  href="https://commons.wikimedia.org/wiki/File:Adisened2012.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  data-i18n="common.source"
+                  >Source</a
+                >
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <div class="section__head">
+              <p class="label" id="about-kicker">About</p>
+              <h2 id="about-title">A square is not a small thing</h2>
+            </div>
+            <div class="stack" id="about-paragraphs"></div>
+            <blockquote class="cut-frame about__quote">
+              <span class="cut-frame__tag label">cut-out</span>
+              <p class="about__quote-text" id="about-quote"></p>
+              <footer class="about__quote-source" id="about-quote-source"></footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOW -->
+      <section class="section section--ink" id="now">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label" id="now-kicker">Now</p>
+            <h2 id="now-title">What's happening these days</h2>
+          </div>
+          <ul class="now-list" id="now-list"></ul>
+        </div>
+      </section>
+
+      <!-- STORE -->
+      <section class="section section--tight" id="store">
+        <div class="shell">
+          <div class="store-teaser">
+            <div class="store-teaser__grid" aria-hidden="true"></div>
+            <div class="store-teaser__inner">
+              <p class="label" id="store-kicker">Soon</p>
+              <h2 id="store-title">The store is being built</h2>
+              <p class="lead" id="store-text"></p>
+              <button class="btn btn--accent btn--large" type="button" data-open-store id="store-button">
+                Store — coming soon
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <div class="shell">
+          <div class="section__head">
+            <p class="label" id="contact-kicker">Contact</p>
+            <h2 id="contact-title">Let's talk</h2>
+            <p class="lead" id="contact-text"></p>
+          </div>
+
+          <a class="mail-link" id="contact-email" href="mailto:hello@adisened.com">hello@adisened.com</a>
+
+          <div class="contact__grid">
+            <div>
+              <p class="label" id="contact-business"></p>
+              <p class="note" id="contact-note"></p>
+            </div>
+            <div>
+              <p class="label" data-i18n="contact.socialLabel"></p>
+              <ul class="social-list" id="social-links"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="site-footer__grid">
+          <div>
+            <p class="brand brand--footer">
+              <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="2" y="3" width="28" height="20" fill="currentColor" />
+                <rect x="7.5" y="9" width="5" height="5" fill="#f4f0e6" />
+                <rect x="19.5" y="9" width="5" height="5" fill="#f4f0e6" />
+                <rect x="10.5" y="17" width="11" height="2.6" fill="#ff3d1f" />
+              </svg>
+              <span>ADI SENED</span>
+            </p>
+            <p id="footer-about"></p>
+          </div>
+
+          <nav aria-label="Footer">
+            <ul class="footer-list">
+              <li><a href="#work" data-i18n="nav.work">Work</a></li>
+              <li><a href="#about" data-i18n="nav.about">About</a></li>
+              <li><a href="#now" data-i18n="nav.now">Now</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <p class="label" data-i18n="footer.lang">Language</p>
+            <div class="lang-switch" role="group">
+              <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button class="lang-switch__btn" type="button" data-lang="he" aria-pressed="false">עב</button>
+            </div>
+            <p style="margin-block-start: var(--sp-4)">
+              <button class="btn" type="button" data-replay-intro>
+                <span data-i18n="intro.replay">Replay the intro</span>
+              </button>
+            </p>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p data-i18n="footer.rights"></p>
+          <p data-i18n="footer.credits"></p>
+          <a href="#top" data-i18n="footer.top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================================================================
+         STORE MODAL + LIGHTBOX
+         ================================================================ -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
+        <button class="modal__close" type="button" aria-label="Close" data-i18n-attr="aria-label:modal.close">✕</button>
+        <p class="label">store</p>
+        <h3 id="store-modal-title"></h3>
+        <p id="store-modal-text"></p>
+        <button class="btn btn--solid" type="button" data-close-modal data-i18n="modal.close">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox__close" type="button" data-i18n-attr="aria-label:modal.close">✕</button>
+      <div class="lightbox__stage"><img id="lightbox-img" alt="" /></div>
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+
+    <!-- js/loader.js boots the app: as ES modules over http(s), or as plain
+         classic scripts when opened straight from the file system. -->
+    <script src="js/loader.js"></script>
+  </body>
+</html>

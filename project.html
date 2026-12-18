@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project · Adi Sened</title>
+    <meta name="description" content="" />
+    <meta name="theme-color" content="#f4f0e6" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+
+  <body data-page="project">
+    <a class="skip-link" href="#main" data-i18n="nav.skipToContent">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner shell">
+        <a class="brand" href="index.html">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="3" width="28" height="20" fill="currentColor" />
+            <rect x="7.5" y="9" width="5" height="5" fill="#f4f0e6" />
+            <rect x="19.5" y="9" width="5" height="5" fill="#f4f0e6" />
+            <rect x="10.5" y="17" width="11" height="2.6" fill="#ff3d1f" />
+            <rect x="8" y="24" width="4.6" height="5" fill="currentColor" />
+            <rect x="19.4" y="24" width="4.6" height="5" fill="currentColor" />
+          </svg>
+          <span>ADI SENED</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+          <a class="nav-link" href="index.html#work" data-i18n="nav.work">Work</a>
+          <a class="nav-link" href="index.html#about" data-i18n="nav.about">About</a>
+          <a class="nav-link" href="index.html#now" data-i18n="nav.now">Now</a>
+          <a class="nav-link" href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <div class="lang-switch" role="group" data-i18n-attr="aria-label:footer.lang">
+            <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-switch__btn" type="button" data-lang="he" aria-pressed="false">עב</button>
+          </div>
+
+          <button class="btn btn--store" type="button" data-open-store>
+            <span data-i18n="nav.store">Store</span>
+            <span class="btn__tag">soon</span>
+          </button>
+
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-panel"
+            data-i18n-attr="aria-label:nav.menu"
+          >
+            <span class="menu-toggle__bar"></span>
+            <span class="menu-toggle__bar"></span>
+            <span class="menu-toggle__bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu-panel" id="menu-panel" data-open="false">
+      <a class="menu-panel__link" href="index.html#work" data-i18n="nav.work">Work</a>
+      <a class="menu-panel__link" href="index.html#about" data-i18n="nav.about">About</a>
+      <a class="menu-panel__link" href="index.html#now" data-i18n="nav.now">Now</a>
+      <a class="menu-panel__link" href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <main id="main" class="shell">
+      <div id="project-root"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="site-footer__grid">
+          <div>
+            <p class="brand brand--footer">
+              <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="2" y="3" width="28" height="20" fill="currentColor" />
+                <rect x="7.5" y="9" width="5" height="5" fill="#f4f0e6" />
+                <rect x="19.5" y="9" width="5" height="5" fill="#f4f0e6" />
+                <rect x="10.5" y="17" width="11" height="2.6" fill="#ff3d1f" />
+              </svg>
+              <span>ADI SENED</span>
+            </p>
+            <p id="footer-about"></p>
+          </div>
+
+          <nav aria-label="Footer">
+            <ul class="footer-list">
+              <li><a href="index.html#work" data-i18n="nav.work">Work</a></li>
+              <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+              <li><a href="index.html#now" data-i18n="nav.now">Now</a></li>
+              <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <p class="label" data-i18n="footer.lang">Language</p>
+            <div class="lang-switch" role="group">
+              <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button class="lang-switch__btn" type="button" data-lang="he" aria-pressed="false">עב</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p data-i18n="footer.rights"></p>
+          <p data-i18n="footer.credits"></p>
+          <a href="index.html" data-i18n="common.allProjects">All projects</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
+        <button class="modal__close" type="button" data-i18n-attr="aria-label:modal.close">✕</button>
+        <p class="label">store</p>
+        <h3 id="store-modal-title"></h3>
+        <p id="store-modal-text"></p>
+        <button class="btn btn--solid" type="button" data-close-modal data-i18n="modal.close">Close</button>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox__close" type="button" data-i18n-attr="aria-label:modal.close">✕</button>
+      <div class="lightbox__stage"><img id="lightbox-img" alt="" /></div>
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+
+    <!-- js/loader.js boots the app: as ES modules over http(s), or as plain
+         classic scripts when opened straight from the file system. -->
+    <script src="js/loader.js"></script>
+  </body>
+</html>

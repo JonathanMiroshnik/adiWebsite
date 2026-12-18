@@ -1,0 +1,608 @@
+/* ==========================================================================
+   intro.css — the opening "motion piece": six word-scenes that morph into
+   one another. The SVG art lives in index.html + intro.js, this file drives
+   every movement. Scenes are switched by setting data-scene on .intro.
+   ========================================================================== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--paper);
+  overflow: hidden;
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+
+.intro[hidden] {
+  display: none;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+/* Paper grain of squares drifting at the edges of the screen. */
+.intro__deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro__deco span {
+  position: absolute;
+  background: var(--ink);
+  opacity: 0.1;
+  animation: intro-drift 9s var(--ease-out) infinite alternate;
+}
+
+@keyframes intro-drift {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--dx, 12px), var(--dy, -16px)) rotate(var(--dr, 8deg));
+  }
+}
+
+/* ---- Art board --------------------------------------------------------- */
+
+.intro__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ---- Persistent morphing cells ---------------------------------------- */
+
+.cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(var(--x), var(--y)) scale(0.001);
+  opacity: 0;
+  transition: transform 0.78s var(--ease-snap), opacity 0.5s linear;
+  transition-delay: calc(var(--i) * 46ms);
+}
+
+/* SQUARES: they arrive one after another, centre outward. */
+.intro[data-scene="squares"] .cell,
+.intro[data-scene="rectangles"] .cell {
+  transform: translate(var(--x), var(--y)) scale(1);
+  opacity: 1;
+}
+
+/* RECTANGLES: every square stretches at its own rhythm. */
+.intro[data-scene="rectangles"] .cell {
+  transform: translate(var(--x), var(--y)) scale(var(--rx), var(--ry));
+  transition-delay: calc(var(--i) * 32ms);
+}
+
+/* EMOTIONS: five cells become a face, the rest scatter as sparks. */
+.intro[data-scene="emotions"] .cell {
+  transform: translate(var(--fx), var(--fy)) scale(var(--fsx), var(--fsy));
+  opacity: var(--fo, 1);
+  transition-delay: calc(var(--i) * 26ms);
+}
+
+/* SPACE: everything lets go and drifts out of frame. */
+.intro[data-scene="space"] .cell {
+  transform: translate(calc(var(--x) + var(--ox)), calc(var(--y) + var(--oy))) scale(0.06);
+  opacity: 0;
+  transition-delay: calc(var(--i) * 18ms);
+  transition-duration: 1.15s;
+}
+
+/* Scene-specific cell colours */
+.cell__fill {
+  fill: var(--ink);
+}
+
+.cell[data-tone="red"] .cell__fill {
+  fill: var(--spray-red);
+}
+
+.cell[data-tone="blue"] .cell__fill {
+  fill: var(--spray-blue);
+}
+
+.cell[data-tone="yellow"] .cell__fill {
+  fill: var(--spray-yellow);
+}
+
+.cell[data-tone="paper"] .cell__fill {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+
+/* Eyes blink inside their own box so the position transform stays free. */
+.cell__blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-blink 3.6s linear infinite;
+}
+
+@keyframes intro-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.08);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+/* The mouth keeps changing its mind — that is the "emotions" beat. */
+.cell__mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-mood 2.6s var(--ease-snap) infinite;
+}
+
+@keyframes intro-mood {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  30% {
+    transform: scaleY(2.6) translateY(6%);
+  }
+  62% {
+    transform: scaleY(0.35) translateY(-18%);
+  }
+}
+
+/* ---- Scene art (per-scene groups) ------------------------------------- */
+
+.scene-art {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s linear, visibility 0s linear 0.45s;
+}
+
+.intro[data-scene="adi-sened"] .scene-art[data-art="adi-sened"],
+.intro[data-scene="draws"] .scene-art[data-art="draws"],
+.intro[data-scene="emotions"] .scene-art[data-art="emotions"],
+.intro[data-scene="space"] .scene-art[data-art="space"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* -- Scene 1: the kufson introduces himself ---------------------------- */
+
+.kufson__part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.intro[data-scene="adi-sened"] .kufson__head {
+  animation: part-pop 0.55s var(--ease-back) 0.15s both;
+}
+
+.intro[data-scene="adi-sened"] .kufson__eye {
+  animation: part-pop 0.4s var(--ease-back) both;
+}
+
+.intro[data-scene="adi-sened"] .kufson__eye--l {
+  animation-delay: 0.55s;
+}
+
+.intro[data-scene="adi-sened"] .kufson__eye--r {
+  animation-delay: 0.68s;
+}
+
+.intro[data-scene="adi-sened"] .kufson__mouth {
+  animation: part-pop 0.4s var(--ease-back) 0.85s both;
+}
+
+.intro[data-scene="adi-sened"] .kufson__limb {
+  animation: part-swing 0.5s var(--ease-back) both;
+}
+
+.intro[data-scene="adi-sened"] .kufson__limb--l {
+  animation-delay: 1s;
+}
+
+.intro[data-scene="adi-sened"] .kufson__limb--r {
+  animation-delay: 1.12s;
+}
+
+.intro[data-scene="adi-sened"] .kufson__leg {
+  animation: part-drop 0.5s var(--ease-back) both;
+}
+
+.intro[data-scene="adi-sened"] .kufson__leg--l {
+  animation-delay: 1.24s;
+}
+
+.intro[data-scene="adi-sened"] .kufson__leg--r {
+  animation-delay: 1.36s;
+}
+
+.intro[data-scene="adi-sened"] .kufson__group {
+  animation: part-bob 3.2s ease-in-out 1.6s infinite;
+}
+
+@keyframes part-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes part-swing {
+  from {
+    transform: scaleX(0.1);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes part-drop {
+  from {
+    transform: translateY(-26px) scaleY(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes part-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.intro[data-scene="adi-sened"] .kufson__body {
+  animation: part-pop 0.5s var(--ease-back) 0.3s both;
+}
+
+.kufson__deco {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.intro[data-scene="adi-sened"] .kufson__deco {
+  animation: part-pop 0.5s var(--ease-back) both;
+}
+
+/* -- Scene 2: a line draws a building ---------------------------------- */
+
+.draw-line {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: square;
+}
+
+.intro[data-scene="draws"] .draw-line {
+  animation: intro-draw 1.5s var(--ease-snap) both;
+}
+
+.intro[data-scene="draws"] .draw-line--2 {
+  animation-delay: 0.55s;
+  animation-duration: 1.1s;
+}
+
+.intro[data-scene="draws"] .draw-line--3 {
+  animation-delay: 1.15s;
+  animation-duration: 0.9s;
+}
+
+@keyframes intro-draw {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pen {
+  opacity: 0;
+}
+
+.intro[data-scene="draws"] .pen {
+  opacity: 1;
+  animation: pen-travel 1.5s var(--ease-snap) both;
+}
+
+@keyframes pen-travel {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(520px, 0);
+  }
+}
+
+/* The dashed "cut out" mark that lands on the drawn wall. */
+.cut-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.intro[data-scene="draws"] .cut-mark {
+  animation: part-pop 0.55s var(--ease-out) 1.85s both;
+}
+
+/* -- Scene 6: space, the grid that keeps going ------------------------- */
+
+.space-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 0.55;
+}
+
+.intro[data-scene="space"] .space-line {
+  animation: intro-draw 1.4s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.space-dust {
+  fill: var(--ink);
+  opacity: 0;
+}
+
+.intro[data-scene="space"] .space-dust {
+  animation: dust-float 3.4s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes dust-float {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+
+/* ---- The words -------------------------------------------------------- */
+
+.intro__words {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 15%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.intro__word {
+  grid-area: 1 / 1;
+  display: inline-block;
+  padding: 0.02em 0.22em 0.1em;
+  background: var(--paper);
+  border: 3px dashed var(--ink);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--track-display);
+  line-height: 1.02;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.16em) scale(0.955);
+  transition: opacity 0.4s linear, transform 0.55s var(--ease-back),
+    visibility 0s linear 0.55s;
+}
+
+html[lang="he"] .intro__word {
+  text-transform: none;
+  border-width: 3px;
+}
+
+.intro[data-scene="adi-sened"] .intro__word[data-for="adi-sened"],
+.intro[data-scene="draws"] .intro__word[data-for="draws"],
+.intro[data-scene="squares"] .intro__word[data-for="squares"],
+.intro[data-scene="rectangles"] .intro__word[data-for="rectangles"],
+.intro[data-scene="emotions"] .intro__word[data-for="emotions"],
+.intro[data-scene="space"] .intro__word[data-for="space"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.12s, 0.12s, 0s;
+}
+
+/* Long words scale down instead of overflowing a phone screen. */
+.intro__word[data-for="adi-sened"] {
+  font-size: clamp(2.15rem, 11.5vw, 8.5rem);
+}
+
+.intro__word[data-for="rectangles"] {
+  font-size: clamp(2rem, 10vw, 8rem);
+}
+
+/* ---- Progress: six squares that fill up -------------------------------- */
+
+.intro__progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 5.5%;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.intro__tick {
+  width: 2.35rem;
+  height: 0.55rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  transition: background-color 0.35s linear;
+}
+
+.intro[data-scene="adi-sened"] .intro__tick:nth-child(-n + 1),
+.intro[data-scene="draws"] .intro__tick:nth-child(-n + 2),
+.intro[data-scene="squares"] .intro__tick:nth-child(-n + 3),
+.intro[data-scene="rectangles"] .intro__tick:nth-child(-n + 4),
+.intro[data-scene="emotions"] .intro__tick:nth-child(-n + 5),
+.intro[data-scene="space"] .intro__tick:nth-child(-n + 6) {
+  background: var(--ink);
+}
+
+/* ---- Skip: a little square with a cursor (or a finger) in it ---------- */
+
+.intro__skip {
+  position: absolute;
+  inset-block-end: 4.25rem;
+  inset-inline-end: var(--gutter);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  text-align: start;
+  color: var(--ink-70);
+  animation: intro-hint 2.6s var(--ease-out) 1.2s infinite;
+}
+
+@keyframes intro-hint {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.intro__skip-icon {
+  width: 2.9rem;
+  height: 2.9rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.intro__skip-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* A cursor for mouse users, a hand for touch users. */
+.glyph--touch {
+  display: none;
+}
+
+.intro[data-input="touch"] .glyph--pointer {
+  display: none;
+}
+
+.intro[data-input="touch"] .glyph--touch {
+  display: block;
+}
+
+.intro__skip-label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  max-width: 9rem;
+  line-height: 1.35;
+}
+
+html[lang="he"] .intro__skip-label {
+  text-transform: none;
+}
+
+/* ---- Language switch during the intro --------------------------------- */
+
+.intro__lang {
+  position: absolute;
+  inset-block-start: var(--sp-4);
+  inset-inline-end: var(--gutter);
+  z-index: 4;
+}
+
+/* ---- Small screens ----------------------------------------------------- */
+
+@media (max-width: 30em) {
+  .intro__word {
+    border-width: 2px;
+  }
+
+  .intro__skip {
+    inset-block-end: 3.75rem;
+    gap: 0.55rem;
+  }
+
+  .intro__skip-icon {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+
+  .intro__tick {
+    width: 1.85rem;
+    height: 0.5rem;
+  }
+}
+
+/* ---- Reduced motion: no theatre, straight to the work ----------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__word,
+  .cell,
+  .scene-art {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---- Still mode (?still=1 / ?scene=…): freeze the composition --------- */
+
+.intro--still *,
+.intro--still *::before,
+.intro--still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.intro--still .kufson__part,
+.intro--still .kufson__deco,
+.intro--still .pen,
+.intro--still .cut-mark,
+.intro--still .space-dust {
+  opacity: 1;
+}
+
+.intro--still .draw-line,
+.intro--still .space-line {
+  stroke-dashoffset: 0;
+}
